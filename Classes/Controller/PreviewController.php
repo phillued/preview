@@ -77,7 +77,8 @@ class PreviewController
 
     public function addLinkAction(ServerRequestInterface $request): ResponseInterface
     {
-        $body = $request->getParsedBody();
+        $body = $request->getParsedBody()['addLink'] ?? $request->getQueryParams()['addLink'] ?? [];
+        $body = ['addLink' => $body];
         $pageId = (int)($body['addLink']['page'] ?? 0);
         $languageId = (int)($body['addLink']['language'] ?? 0);
         // check if link already exist
@@ -95,7 +96,8 @@ class PreviewController
 
     public function removeLinkAction(ServerRequestInterface $request): ResponseInterface
     {
-        $body = $request->getParsedBody();
+        $body = $request->getParsedBody()['removeLink'] ?? $request->getQueryParams()['removeLink'] ?? [];
+        $body = ['removeLink' => $body];
         $pageId = (int)($body['removeLink']['page'] ?? 0);
         $languageId = (int)($body['removeLink']['language'] ?? 0);
 
