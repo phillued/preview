@@ -38,6 +38,12 @@
 			<trans-unit id="show.notification.description" resname="show.notification.description">
 				<source>The preview link is now available in the clipboard.</source>
 			</trans-unit>
+            <trans-unit id="show.button.generateHidden" resname="show.button.generateHidden">
+                <source>Generate link incl. hidden content</source>
+            </trans-unit>
+            <trans-unit id="show.badge.hidden" resname="show.badge.hidden">
+                <source>Includes hidden content</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

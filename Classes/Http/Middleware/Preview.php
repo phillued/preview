@@ -72,7 +72,7 @@ class Preview implements MiddlewareInterface
         }
 
         $this->initializePreviewUser($language, $this->findTargetPid($hash));
-        if ($this->shouldShowHiddenContent()) {
+        if ($this->shouldShowHiddenContent() || $this->linkIncludesHidden($hash)) {
             $this->context->setAspect('visibility', new VisibilityAspect(true, true));
         }
         $response = $handler->handle($request);
@@ -99,6 +99,19 @@ class Preview implements MiddlewareInterface
      * @param ServerRequestInterface $request
      * @return string
      */
+    protected function linkIncludesHidden(string $hash): bool
+    {
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getQueryBuilderForTable('tx_preview');
+        return (bool)$queryBuilder
+            ->select('include_hidden')
+            ->from('tx_preview')
+            ->where($queryBuilder->expr()->eq('hash', $queryBuilder->createNamedParameter($hash)))
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchOne();
+    }
+
     protected function shouldShowHiddenContent(): bool
     {
         try {

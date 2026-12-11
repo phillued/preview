@@ -79,6 +79,7 @@ class PreviewController
     {
         $body = $request->getParsedBody()['addLink'] ?? $request->getQueryParams()['addLink'] ?? [];
         $body = ['addLink' => $body];
+        $includeHidden = (bool)($body['addLink']['includeHidden'] ?? false);
         $pageId = (int)($body['addLink']['page'] ?? 0);
         $languageId = (int)($body['addLink']['language'] ?? 0);
         // check if link already exist
@@ -88,7 +89,7 @@ class PreviewController
             $configuration = $this->extensionConfiguration->get('preview');
             $lifetime = (int)$configuration['lifetime'];
             $previewUriBuilder = new PreviewUriBuilder();
-            $previewUriBuilder->generatePreviewUrl($pageId, $languageId, $lifetime);
+            $previewUriBuilder->generatePreviewUrl($pageId, $languageId, $lifetime, $includeHidden);
         }
 
         return $this->redirectToPage($pageId);

@@ -41,6 +41,9 @@
                                         <core:icon identifier="actions-delete"/>
                                         <f:translate key="LLL:EXT:preview/Resources/Private/Language/locallang_be.xlf:show.button.delete"/>
                                     </a>
+                                    <f:if condition="{language.previewLink.include_hidden}">
+                                        <span class="badge badge-info align-self-center"><f:translate key="LLL:EXT:preview/Resources/Private/Language/locallang_be.xlf:show.badge.hidden"/></span>
+                                    </f:if>
                                 </div>
                             </f:then>
                             <f:else>
@@ -52,6 +55,10 @@
                                     <a class="btn btn-default btn-sm" id="addLink" href="{language.action}">
                                         <core:icon identifier="actions-refresh"/>
                                         <f:translate key="LLL:EXT:preview/Resources/Private/Language/locallang_be.xlf:show.button.generate"/>
+                                    </a>
+                                    <a class="btn btn-default btn-sm" href="{language.actionIncludeHidden}">
+                                        <core:icon identifier="actions-eye"/>
+                                        <f:translate key="LLL:EXT:preview/Resources/Private/Language/locallang_be.xlf:show.button.generateHidden"/>
                                     </a>
                                 </div>
                             </f:else>

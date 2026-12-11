@@ -58,7 +58,18 @@ final  class PreviewEventListener
         foreach ($site->getLanguages() as $language) {
             if (in_array($language->getLanguageId(), $pageIsTranslatedInLanguages) && in_array($language->getLanguageId(), $this->notPublishedLanguages)) {
                 $linkInformation = PreviewUtility::getPreviewLink($pageId, $language->getLanguageId());
+                $actionUriHidden = '';
                 if ($linkInformation === []) {
+                    $actionUriHidden = $backendUriBuilder->buildUriFromRoutePath(
+                        '/tx_preview/addLink',
+                        [
+                            'addLink' => [
+                                'page' => $pageId,
+                                'language' => $language->getLanguageId(),
+                                'includeHidden' => 1,
+                            ]
+                        ]
+                    );
                     $actionUri = $backendUriBuilder->buildUriFromRoutePath(
                         '/tx_preview/addLink',
                         [
@@ -99,7 +110,8 @@ final  class PreviewEventListener
                     'flagIdentifier' => $language->getFlagIdentifier(),
                     'previewLink' => PreviewUtility::getPreviewLink($pageId, $language->getLanguageId()),
                     'url' => (string)$site->getRouter()->generateUri($pageId, $parameters),
-                    'action' => $actionUri
+                    'action' => $actionUri,
+                    'actionIncludeHidden' => $actionUriHidden,
                 ];
             }
         }

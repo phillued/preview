@@ -7,5 +7,6 @@ CREATE TABLE tx_preview (
   tstamp int(11) DEFAULT '0' NOT NULL,
   endtime int(11) DEFAULT '0' NOT NULL,
   sys_language_uid int(11) DEFAULT '0' NOT NULL,
+  include_hidden tinyint(1) DEFAULT '0' NOT NULL,
   PRIMARY KEY (hash)
 );

@@ -17,8 +17,8 @@ class PreviewUriBuilder
 {
     public const PARAMETER_NAME = 'tx_preview';
 
-    public function generatePreviewUrl(int $pageId, int $languageId, int $lifetime): void
+    public function generatePreviewUrl(int $pageId, int $languageId, int $lifetime, bool $includeHidden = false): void
     {
-        PreviewUtility::generatePreviewUrl($pageId, $languageId, $lifetime);
+        PreviewUtility::generatePreviewUrl($pageId, $languageId, $lifetime, $includeHidden);
     }
 }

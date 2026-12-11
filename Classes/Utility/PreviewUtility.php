@@ -73,7 +73,7 @@ class PreviewUtility
             ->executeStatement();
     }
 
-    public static function generatePreviewUrl(int $pageId, int $languageId, int $lifetime): void
+    public static function generatePreviewUrl(int $pageId, int $languageId, int $lifetime, bool $includeHidden = false): void
     {
 
         $context = GeneralUtility::makeInstance(Context::class);
@@ -87,7 +87,8 @@ class PreviewUtility
                     'pid' => $pageId,
                     'tstamp' => $context->getPropertyFromAspect('date', 'timestamp'),
                     'endtime' => $context->getPropertyFromAspect('date', 'timestamp') + ($lifetime * 24 * 60 * 60),
-                    'sys_language_uid' => $languageId
+                    'sys_language_uid' => $languageId,
+                    'include_hidden' => (int)$includeHidden,
                 ]
             );
     }
