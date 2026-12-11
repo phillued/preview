@@ -29,6 +29,9 @@
 			<trans-unit id="settings.lifetime.description" resname="settings.lifetime.description">
 				<target>Dauer in Tagen, in der dieser Vorschaulink gültig ist. Nach Ablauf dieser Frist wird der Link automatisch gelöscht.</target>
 			</trans-unit>
+            <trans-unit id="settings.showHiddenContent.description" resname="settings.showHiddenContent.description">
+				<target>Versteckte Seiten und Inhaltselemente anzeigen, wenn ein gültiger Vorschaulink verwendet wird.</target>
+			</trans-unit>
             <trans-unit id="show.notification.title" resname="show.notification.title">
 			    <target>Link kopiert!</target>
 			</trans-unit>

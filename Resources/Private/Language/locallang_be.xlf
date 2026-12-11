@@ -29,6 +29,9 @@
 			<trans-unit id="settings.lifetime.description" resname="settings.lifetime.description">
 				<source>Duration in days in which a preview link is valid. After this period, the link is automatically deleted.</source>
 			</trans-unit>
+			<trans-unit id="settings.showHiddenContent.description" resname="settings.showHiddenContent.description">
+				<source>Show hidden pages and content elements when a valid preview link is used.</source>
+			</trans-unit>
 			<trans-unit id="show.notification.title" resname="show.notification.title">
 			    <source>Link copied!</source>
 			</trans-unit>

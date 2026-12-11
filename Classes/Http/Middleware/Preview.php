@@ -21,7 +21,9 @@ use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\DateTimeAspect;
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Context\UserAspect;
+use TYPO3\CMS\Core\Context\VisibilityAspect;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Http\NormalizedParams;
@@ -70,6 +72,9 @@ class Preview implements MiddlewareInterface
         }
 
         $this->initializePreviewUser($language, $this->findTargetPid($hash));
+        if ($this->shouldShowHiddenContent()) {
+            $this->context->setAspect('visibility', new VisibilityAspect(true, true));
+        }
         $response = $handler->handle($request);
 
         // If the GET parameter PreviewUriBuilder::PARAMETER_NAME is set, then a cookie is set for the next request
@@ -94,6 +99,16 @@ class Preview implements MiddlewareInterface
      * @param ServerRequestInterface $request
      * @return string
      */
+    protected function shouldShowHiddenContent(): bool
+    {
+        try {
+            $configuration = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('preview');
+        } catch (\Exception) {
+            return false;
+        }
+        return (bool)($configuration['showHiddenContent'] ?? false);
+    }
+
     protected function findHashInRequest(ServerRequestInterface $request): string
     {
         return $request->getQueryParams()[PreviewUriBuilder::PARAMETER_NAME] ?? $request->getCookieParams()[PreviewUriBuilder::PARAMETER_NAME] ?? '';
